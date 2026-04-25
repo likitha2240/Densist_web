@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Divya's Dental Care – Mysuru</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #0066CC;
+    --blue-dark: #004E9A;
+    --blue-light: #E8F2FF;
+    --accent: #FFB800;
+    --green: #25D366;
+    --text: #1A2332;
+    --muted: #6B7B8D;
+    --white: #FFFFFF;
+    --gray-bg: #F7F9FC;
+    --border: #E2E8F0;
+    --radius: 16px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--white); overflow-x: hidden; }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.95); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border); padding: 0 5%; height: 70px;
+    display: flex; align-items: center; justify-content: space-between; transition: box-shadow .3s;
+  }
+  nav.scrolled { box-shadow: 0 4px 24px rgba(0,102,204,.10); }
+  .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .logo-icon { width: 42px; height: 42px; background: var(--blue); border-radius: 10px; display: grid; place-items: center; }
+  .logo-icon svg { width: 24px; height: 24px; fill: white; }
+  .logo-text { line-height: 1.1; }
+  .logo-text strong { display: block; font-family: 'DM Serif Display', serif; font-size: 1rem; color: var(--blue); }
+  .logo-text span { font-size: .72rem; color: var(--muted); font-weight: 400; letter-spacing: .03em; }
+  .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--text); font-size: .9rem; font-weight: 500; position: relative; padding-bottom: 3px; transition: color .2s; }
+  .nav-links a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: var(--blue); border-radius: 2px; transition: width .25s; }
+  .nav-links a:hover { color: var(--blue); }
+  .nav-links a:hover::after { width: 100%; }
+  .btn-book { background: var(--blue); color: white; border: none; padding: 10px 22px; border-radius: 8px; font-family: inherit; font-size: .88rem; font-weight: 600; cursor: pointer; text-decoration: none; transition: background .2s, transform .15s; display: inline-block; }
+  .btn-book:hover { background: var(--blue-dark); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  #home { min-height: 92vh; background: linear-gradient(135deg, #EAF2FF 0%, #F0F7FF 45%, #FFFFFF 100%); display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 40px; padding: 60px 5% 40px; position: relative; overflow: hidden; }
+  #home::before { content: ''; position: absolute; right: -100px; top: -100px; width: 520px; height: 520px; background: radial-gradient(circle, rgba(0,102,204,.07) 0%, transparent 70%); border-radius: 50%; pointer-events: none; }
+  .hero-text { animation: fadeUp .8s ease both; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 6px; background: var(--blue-light); color: var(--blue); font-size: .8rem; font-weight: 600; padding: 6px 14px; border-radius: 30px; margin-bottom: 22px; letter-spacing: .04em; text-transform: uppercase; }
+  .hero-badge .dot { width: 7px; height: 7px; background: var(--blue); border-radius: 50%; animation: pulse 1.5s infinite; }
+  h1 { font-family: 'DM Serif Display', serif; font-size: clamp(2.4rem, 4vw, 3.4rem); line-height: 1.12; color: var(--text); margin-bottom: 18px; }
+  h1 em { font-style: italic; color: var(--blue); }
+  .hero-sub { font-size: 1.05rem; color: var(--muted); line-height: 1.7; max-width: 480px; margin-bottom: 32px; }
+  .hero-ctas { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .btn-primary { background: var(--blue); color: white; padding: 14px 28px; border-radius: 10px; font-weight: 600; font-size: 1rem; text-decoration: none; transition: all .2s; box-shadow: 0 4px 16px rgba(0,102,204,.3); }
+  .btn-primary:hover { background: var(--blue-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,102,204,.35); }
+  .btn-secondary { color: var(--blue); font-weight: 600; font-size: .95rem; text-decoration: none; display: flex; align-items: center; gap: 6px; transition: gap .2s; }
+  .btn-secondary:hover { gap: 10px; }
+  .hero-stats { display: flex; gap: 28px; margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--border); }
+  .stat-item { line-height: 1.2; }
+  .stat-item strong { font-family: 'DM Serif Display', serif; font-size: 1.8rem; color: var(--blue); }
+  .stat-item span { display: block; font-size: .8rem; color: var(--muted); margin-top: 2px; }
+  .hero-visual { position: relative; display: flex; justify-content: center; align-items: center; animation: fadeUp .9s .15s ease both; }
+  .hero-card-main { width: 100%; max-width: 420px; aspect-ratio: 4/3.5; background: linear-gradient(145deg, #d0e8ff, #b8d9ff); border-radius: 24px; display: grid; place-items: center; position: relative; overflow: hidden; }
+  .clinic-illustration { font-size: 5rem; filter: drop-shadow(0 8px 20px rgba(0,102,204,.2)); position: relative; z-index: 1; }
+  .clinic-illustration-label { position: absolute; bottom: 20px; font-size: .82rem; color: var(--blue-dark); font-weight: 500; z-index: 1; opacity: .7; }
+  .floating-badge { position: absolute; background: white; border-radius: 14px; padding: 10px 16px; box-shadow: 0 8px 32px rgba(0,0,0,.12); display: flex; align-items: center; gap: 10px; font-size: .82rem; font-weight: 600; animation: float 3s ease-in-out infinite; }
+  .floating-badge.top-right { top: -16px; right: -20px; color: var(--text); animation-delay: .3s; }
+  .floating-badge.bot-left { bottom: -14px; left: -18px; color: var(--text); animation-delay: .8s; }
+  .badge-icon { font-size: 1.3rem; }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 80px 5%; }
+  .section-tag { text-transform: uppercase; font-size: .75rem; letter-spacing: .12em; font-weight: 700; color: var(--blue); margin-bottom: 10px; }
+  .section-title { font-family: 'DM Serif Display', serif; font-size: clamp(1.8rem, 3vw, 2.5rem); line-height: 1.2; color: var(--text); margin-bottom: 14px; }
+  .section-sub { color: var(--muted); font-size: .98rem; line-height: 1.7; max-width: 520px; }
+  .section-header { margin-bottom: 52px; }
+  .section-header.centered { text-align: center; }
+  .section-header.centered .section-sub { margin: 0 auto; }
+
+  /* ── SERVICES ── */
+  #services { background: var(--gray-bg); }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .service-card { background: white; border-radius: var(--radius); padding: 36px 28px; border: 1px solid var(--border); transition: all .3s; position: relative; overflow: hidden; }
+  .service-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--blue); transform: scaleX(0); transition: transform .3s; }
+  .service-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(0,102,204,.12); }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-icon { width: 56px; height: 56px; background: var(--blue-light); border-radius: 14px; display: grid; place-items: center; font-size: 1.6rem; margin-bottom: 20px; transition: background .3s; }
+  .service-card:hover .service-icon { background: var(--blue); }
+  .service-card h3 { font-family: 'DM Serif Display', serif; font-size: 1.2rem; margin-bottom: 10px; color: var(--text); }
+  .service-card p { font-size: .9rem; color: var(--muted); line-height: 1.65; margin-bottom: 18px; }
+  .service-list { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+  .service-list li { background: var(--blue-light); color: var(--blue); font-size: .73rem; font-weight: 600; padding: 4px 10px; border-radius: 30px; }
+
+  /* ── REVIEWS ── */
+  #reviews { background: var(--white); }
+  .rating-hero { display: flex; align-items: center; gap: 40px; background: linear-gradient(135deg, var(--blue), var(--blue-dark)); border-radius: 24px; padding: 40px 48px; margin-bottom: 40px; color: white; flex-wrap: wrap; }
+  .rating-score { text-align: center; flex-shrink: 0; }
+  .rating-number { font-family: 'DM Serif Display', serif; font-size: 5rem; line-height: 1; color: white; }
+  .stars-row { display: flex; gap: 4px; justify-content: center; margin: 8px 0 4px; }
+  .star { font-size: 1.4rem; }
+  .rating-count { font-size: .88rem; opacity: .8; }
+  .rating-divider { width: 1px; height: 80px; background: rgba(255,255,255,.25); flex-shrink: 0; }
+  .rating-praise h3 { font-family: 'DM Serif Display', serif; font-size: 1.5rem; margin-bottom: 6px; }
+  .rating-praise p { opacity: .8; font-size: .9rem; line-height: 1.6; }
+  .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .review-card { background: var(--gray-bg); border-radius: var(--radius); padding: 28px; border: 1px solid var(--border); position: relative; transition: all .3s; }
+  .review-card:hover { background: white; box-shadow: 0 8px 32px rgba(0,0,0,.08); }
+  .review-card::before { content: '"'; position: absolute; top: 16px; right: 20px; font-family: 'DM Serif Display', serif; font-size: 4rem; color: var(--blue-light); line-height: 1; }
+  .review-stars { display: flex; gap: 3px; margin-bottom: 12px; }
+  .review-stars span { font-size: 1rem; color: var(--accent); }
+  .review-text { font-size: .92rem; line-height: 1.7; color: var(--text); margin-bottom: 20px; }
+  .review-author { display: flex; align-items: center; gap: 12px; }
+  .author-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--blue); display: grid; place-items: center; color: white; font-weight: 700; font-size: .9rem; flex-shrink: 0; }
+  .author-name { font-weight: 600; font-size: .88rem; color: var(--text); }
+  .author-meta { font-size: .76rem; color: var(--muted); }
+
+  /* ── ABOUT ── */
+  #about { background: var(--gray-bg); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .about-img-wrap { position: relative; }
+  .about-img { width: 100%; aspect-ratio: 4/3.2; background: linear-gradient(145deg, #c8dff8, #a8c8f0); border-radius: 24px; display: grid; place-items: center; font-size: 4rem; position: relative; overflow: hidden; }
+  .about-badge-exp { position: absolute; bottom: -16px; right: -16px; background: var(--blue); color: white; border-radius: 14px; padding: 16px 20px; text-align: center; box-shadow: 0 8px 24px rgba(0,102,204,.3); }
+  .about-badge-exp strong { display: block; font-family: 'DM Serif Display', serif; font-size: 2rem; }
+  .about-badge-exp span { font-size: .78rem; opacity: .85; }
+  .about-text .section-sub { max-width: 100%; }
+  .about-points { margin-top: 28px; display: flex; flex-direction: column; gap: 14px; }
+  .about-point { display: flex; align-items: flex-start; gap: 14px; }
+  .point-icon { width: 32px; height: 32px; background: var(--blue-light); border-radius: 8px; display: grid; place-items: center; font-size: .9rem; flex-shrink: 0; margin-top: 1px; }
+  .point-text strong { display: block; font-size: .9rem; margin-bottom: 2px; }
+  .point-text span { font-size: .83rem; color: var(--muted); }
+
+  /* ══ APPOINTMENT SECTION ══ */
+  #appointment { background: linear-gradient(160deg, #EAF2FF 0%, #F7F9FC 60%, #fff 100%); position: relative; overflow: hidden; }
+  #appointment::before { content: ''; position: absolute; right: -120px; bottom: -120px; width: 480px; height: 480px; background: radial-gradient(circle, rgba(0,102,204,.06) 0%, transparent 70%); border-radius: 50%; pointer-events: none; }
+
+  .appt-layout { display: grid; grid-template-columns: 1fr 1.65fr; gap: 52px; align-items: start; }
+
+  /* Left info panel */
+  .appt-info { position: sticky; top: 90px; }
+  .appt-info .section-sub { max-width: 100%; margin-bottom: 28px; }
+  .clinic-hours { background: white; border-radius: var(--radius); border: 1px solid var(--border); overflow: hidden; margin-bottom: 24px; box-shadow: 0 4px 20px rgba(0,0,0,.05); }
+  .hours-header { background: var(--blue); color: white; padding: 14px 20px; font-weight: 600; font-size: .9rem; display: flex; align-items: center; gap: 8px; }
+  .hours-row { display: flex; justify-content: space-between; align-items: center; padding: 11px 20px; border-bottom: 1px solid var(--border); font-size: .87rem; }
+  .hours-row:last-child { border-bottom: none; }
+  .hours-row .day { color: var(--muted); font-weight: 500; }
+  .hours-row .time { font-weight: 600; color: var(--text); }
+  .hours-row.today { background: var(--blue-light); }
+  .hours-row.today .day { color: var(--blue); font-weight: 700; }
+
+  .appt-contact-chips { display: flex; flex-direction: column; gap: 10px; }
+  .contact-chip { display: flex; align-items: center; gap: 12px; padding: 13px 18px; border-radius: 12px; font-size: .88rem; font-weight: 600; text-decoration: none; transition: all .2s; border: 2px solid transparent; }
+  .contact-chip.phone { background: var(--blue-light); color: var(--blue); border-color: rgba(0,102,204,.15); }
+  .contact-chip.phone:hover { background: var(--blue); color: white; }
+  .contact-chip.whatsapp { background: #E8F9EE; color: #128c4a; border-color: rgba(37,211,102,.2); }
+  .contact-chip.whatsapp:hover { background: #25D366; color: white; }
+  .contact-chip.email { background: #FFF8E8; color: #996600; border-color: rgba(255,184,0,.25); }
+  .contact-chip.email:hover { background: var(--accent); color: white; }
+  .chip-icon { font-size: 1.25rem; flex-shrink: 0; }
+  .chip-text { display: flex; flex-direction: column; }
+  .chip-text small { font-size: .72rem; font-weight: 400; opacity: .7; margin-top: 1px; }
+
+  /* Right form panel */
+  .appt-form-wrap { background: white; border-radius: 24px; border: 1px solid var(--border); padding: 40px 36px; box-shadow: 0 8px 40px rgba(0,102,204,.08); }
+  .form-title { font-family: 'DM Serif Display', serif; font-size: 1.5rem; margin-bottom: 6px; color: var(--text); }
+  .form-subtitle { font-size: .88rem; color: var(--muted); margin-bottom: 28px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { margin-bottom: 18px; }
+  .form-group label { display: block; font-size: .82rem; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+  .form-group label .req { color: #e53935; }
+  .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 11px 14px; border: 1.5px solid var(--border); border-radius: 10px; font-family: inherit; font-size: .9rem; color: var(--text); background: var(--gray-bg); transition: border-color .2s, box-shadow .2s, background .2s; outline: none; appearance: none; -webkit-appearance: none; }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--blue); background: white; box-shadow: 0 0 0 3px rgba(0,102,204,.1); }
+  .form-group textarea { resize: vertical; min-height: 80px; }
+
+  /* Time slot grid */
+  .slot-label { font-size: .82rem; font-weight: 600; color: var(--text); margin-bottom: 10px; }
+  .slots-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 20px; }
+  .slot-btn { padding: 9px 4px; border: 1.5px solid var(--border); border-radius: 8px; background: var(--gray-bg); font-family: inherit; font-size: .78rem; font-weight: 600; color: var(--muted); cursor: pointer; text-align: center; transition: all .2s; }
+  .slot-btn:hover:not(:disabled) { border-color: var(--blue); color: var(--blue); background: var(--blue-light); }
+  .slot-btn.selected { background: var(--blue); border-color: var(--blue); color: white; }
+  .slot-btn.unavailable { opacity: .35; cursor: not-allowed; text-decoration: line-through; }
+
+  .send-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
+  .send-btn { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 16px; border: none; border-radius: 10px; font-family: inherit; font-size: .88rem; font-weight: 700; cursor: pointer; transition: all .2s; letter-spacing: .01em; }
+  .send-btn.whatsapp { background: #25D366; color: white; box-shadow: 0 4px 14px rgba(37,211,102,.3); }
+  .send-btn.whatsapp:hover { background: #1da851; transform: translateY(-2px); }
+  .send-btn.email-btn { background: var(--blue); color: white; box-shadow: 0 4px 14px rgba(0,102,204,.25); }
+  .send-btn.email-btn:hover { background: var(--blue-dark); transform: translateY(-2px); }
+  .form-note { margin-top: 14px; font-size: .76rem; color: var(--muted); text-align: center; line-height: 1.55; }
+
+  /* Success */
+  .success-msg { display: none; text-align: center; padding: 32px 20px; }
+  .success-msg .s-icon { font-size: 3.5rem; margin-bottom: 12px; }
+  .success-msg h3 { font-family: 'DM Serif Display', serif; font-size: 1.5rem; margin-bottom: 8px; color: var(--blue); }
+  .success-msg p { color: var(--muted); font-size: .9rem; line-height: 1.65; }
+  .reset-btn { margin-top: 16px; background: var(--blue-light); color: var(--blue); border: none; padding: 11px 24px; border-radius: 8px; font-family: inherit; font-weight: 600; cursor: pointer; font-size: .9rem; transition: all .2s; }
+  .reset-btn:hover { background: var(--blue); color: white; }
+
+  /* ── FOOTER ── */
+  footer { background: var(--text); color: white; padding: 56px 5% 24px; }
+  .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,.1); }
+  .footer-brand .logo-icon { background: rgba(255,255,255,.12); margin-bottom: 16px; }
+  .footer-brand .logo-text strong { color: white; font-size: 1.1rem; }
+  .footer-brand .logo-text span { color: rgba(255,255,255,.5); }
+  .footer-desc { font-size: .88rem; color: rgba(255,255,255,.6); line-height: 1.7; margin-top: 14px; max-width: 280px; }
+  .footer-col h4 { font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; color: rgba(255,255,255,.4); margin-bottom: 16px; }
+  .footer-col p, .footer-col a { font-size: .88rem; color: rgba(255,255,255,.7); line-height: 1.8; text-decoration: none; display: block; transition: color .2s; }
+  .footer-col a:hover { color: white; }
+  .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 24px; flex-wrap: wrap; gap: 12px; }
+  .footer-copy { font-size: .8rem; color: rgba(255,255,255,.4); }
+  .back-top { background: var(--blue); color: white; border: none; width: 42px; height: 42px; border-radius: 10px; cursor: pointer; display: grid; place-items: center; font-size: 1.1rem; transition: all .2s; }
+  .back-top:hover { background: #0052a3; transform: translateY(-2px); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes pulse { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:.5; transform:scale(.85); } }
+  @keyframes float { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-8px); } }
+  .reveal { opacity:0; transform:translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1020px) { .appt-layout { grid-template-columns: 1fr; } .appt-info { position: static; } }
+  @media (max-width: 900px) {
+    #home { grid-template-columns: 1fr; padding-top: 40px; text-align: center; }
+    .hero-sub { margin: 0 auto 28px; }
+    .hero-ctas { justify-content: center; }
+    .hero-stats { justify-content: center; }
+    .hero-visual { display: none; }
+    .services-grid { grid-template-columns: 1fr; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .about-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+    .rating-hero { justify-content: center; text-align: center; }
+    .rating-divider { display: none; }
+    .form-row { grid-template-columns: 1fr; }
+    .slots-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .footer-grid { grid-template-columns: 1fr; }
+    nav { padding: 0 4%; }
+    section { padding: 60px 4%; }
+    .appt-form-wrap { padding: 28px 18px; }
+    .send-options { grid-template-columns: 1fr; }
+    .slots-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav id="mainNav">
+  <a href="#home" class="nav-logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C8.5 2 7 4 7 6c0 1.5.5 2.5 1 3.5C9 11 9 13 8 15s-1 4 1 5 3-1 3-3 1 3 3 3 3-3 1-5-1-4-1-6c.5-1 1-2 1-3.5C16 4 14.5 2 12 2z"/></svg>
+    </div>
+    <div class="logo-text">
+      <strong>Dr. Divya's</strong>
+      <span>Dental Care · Mysuru</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#appointment" class="btn-book">📅 Book Appointment</a></li>
+  </ul>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section id="home">
+  <div class="hero-text">
+    <div class="hero-badge"><span class="dot"></span>Mysuru's Trusted Smile Experts</div>
+    <h1>Your Journey to a<br><em>Perfect Smile</em><br>Starts Here</h1>
+    <p class="hero-sub">Dr. Divya Banisetty brings gentle, expert dental care to every patient — from routine check-ups to full smile transformations, in a clean and welcoming clinic.</p>
+    <div class="hero-ctas">
+      <a href="#appointment" class="btn-primary">📅 Book Appointment</a>
+      <a href="#services" class="btn-secondary">Explore Services →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><strong>5.0</strong><span>Google Rating</span></div>
+      <div class="stat-item"><strong>137+</strong><span>Happy Reviews</span></div>
+      <div class="stat-item"><strong>15+</strong><span>Years Experience</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card-main">
+      <div class="clinic-illustration">🦷</div>
+      <div class="clinic-illustration-label">Dr. Divya's Dental Care</div>
+    </div>
+    <div class="floating-badge top-right">
+      <span class="badge-icon">⭐</span>
+      <div>
+        <div style="font-size:.76rem;color:var(--muted);font-weight:400">Google Reviews</div>
+        <div style="font-size:.92rem;color:var(--text)">5.0 / 5.0</div>
+      </div>
+    </div>
+    <div class="floating-badge bot-left">
+      <span class="badge-icon">✅</span>
+      <div>
+        <div style="font-size:.76rem;color:var(--muted);font-weight:400">Appointments</div>
+        <div style="font-size:.92rem;color:var(--text)">Open Today</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SERVICES ══ -->
+<section id="services">
+  <div class="section-header centered reveal">
+    <p class="section-tag">What We Offer</p>
+    <h2 class="section-title">Comprehensive Dental Services</h2>
+    <p class="section-sub">From preventive care to cosmetic transformations, our clinic covers all your dental needs with precision and compassion.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">🦷</div>
+      <h3>General Dentistry</h3>
+      <p>Thorough, preventive care to keep your smile healthy and catch problems early before they grow.</p>
+      <ul class="service-list"><li>Teeth Cleaning</li><li>Fillings & Sealants</li><li>X-Ray</li><li>Check-ups</li><li>Extractions</li><li>Root Canals</li></ul>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">✨</div>
+      <h3>Cosmetic Dentistry</h3>
+      <p>Enhance your smile's beauty with modern cosmetic procedures designed for natural, lasting results.</p>
+      <ul class="service-list"><li>Teeth Whitening</li><li>Veneers & Crowns</li><li>Bonding</li><li>Teeth Reshaping</li><li>Dental Implants</li><li>Dentures & Bridges</li></ul>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🏥</div>
+      <h3>Oral Surgery & More</h3>
+      <p>Specialised procedures performed with expert care, including paediatric dentistry and oral surgery.</p>
+      <ul class="service-list"><li>Oral Surgery</li><li>Paediatrics</li><li>Mouth Guards</li><li>Cosmetic Procedures</li><li>Wisdom Tooth Removal</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══ REVIEWS ══ -->
+<section id="reviews">
+  <div class="section-header centered reveal">
+    <p class="section-tag">Patient Favorites</p>
+    <h2 class="section-title">What Our Patients Say</h2>
+    <p class="section-sub">Real experiences from real patients — see why families across Mysuru trust Dr. Divya's Dental Care.</p>
+  </div>
+  <div class="rating-hero reveal">
+    <div class="rating-score">
+      <div class="rating-number">5.0</div>
+      <div class="stars-row"><span class="star">⭐</span><span class="star">⭐</span><span class="star">⭐</span><span class="star">⭐</span><span class="star">⭐</span></div>
+      <div class="rating-count">137 Google Reviews</div>
+    </div>
+    <div class="rating-divider"></div>
+    <div class="rating-praise">
+      <h3>Mysuru's Highest-Rated Dental Clinic</h3>
+      <p>Dr. Divya Banisetty is consistently praised for her expertise, patience, and the warm, hygienic environment she provides. Patients come back for every dental need — and bring their families too.</p>
+    </div>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <div class="review-stars"><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span></div>
+      <p class="review-text">I got my root canal done here in 3 sittings. Dr. Divya was very nice and explained all the steps clearly. She told me about the possibilities and I felt super comfortable throughout. Super happy with my decision!</p>
+      <div class="review-author"><div class="author-avatar">S</div><div><div class="author-name">Supreetha</div><div class="author-meta">Local Guide · 6 months ago</div></div></div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars"><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span></div>
+      <p class="review-text">Dr. Divya Banisetty is an excellent dentist and truly wonderful human being. Her clinic is super clean, well-maintained, and very hygienic. She handled my daughter with so much patience — highly recommend!</p>
+      <div class="review-author"><div class="author-avatar">K</div><div><div class="author-name">Koushik K S</div><div class="author-meta">4 reviews · 2 months ago</div></div></div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars"><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span></div>
+      <p class="review-text">I had my wisdom tooth removal done here and the experience was very good. The dentist was very kind and took great care of me. Communicated well and made me feel comfortable from start to finish.</p>
+      <div class="review-author"><div class="author-avatar">M</div><div><div class="author-name">Samskrutha M Swamy</div><div class="author-meta">6 reviews · 2 months ago</div></div></div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars"><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span></div>
+      <p class="review-text">I had a wonderful experience with Dr. Divya Banisetty. She is extremely knowledgeable, patient, and genuinely attentive to her patients' concerns. Truly exceptional care.</p>
+      <div class="review-author"><div class="author-avatar">S</div><div><div class="author-name">Sridhar Sri</div><div class="author-meta">7 reviews · 2 months ago</div></div></div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars"><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span></div>
+      <p class="review-text">Exceptional care during my appointment on a Sunday evening. The clinic is aesthetic, spacious, and Dr Divya does treatments with proper diagnosis. I sincerely express my gratitude — highly recommended!</p>
+      <div class="review-author"><div class="author-avatar">A</div><div><div class="author-name">Ahamed A</div><div class="author-meta">Local Guide · 3 months ago</div></div></div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars"><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span></div>
+      <p class="review-text">Took my mother here for extraction of a badly decayed tooth — the entire process was handled with great care and precision. The experience was seamless and very professional. Couldn't be happier.</p>
+      <div class="review-author"><div class="author-avatar">M</div><div><div class="author-name">Manoj KS</div><div class="author-meta">1 review · 5 months ago</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ABOUT ══ -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-img-wrap reveal">
+      <div class="about-img">🦷</div>
+      <div class="about-badge-exp"><strong>15+</strong><span>Years of<br>Trusted Care</span></div>
+    </div>
+    <div class="about-text reveal">
+      <p class="section-tag">About Our Clinic</p>
+      <h2 class="section-title">Expert Care, Warm Heart</h2>
+      <p class="section-sub">Dr. Divya Banisetty leads a practice built on trust, precision, and genuine compassion. Located in the heart of JSS Layout, Mysuru, the clinic is designed to make every patient — from children to adults — feel completely at ease.</p>
+      <div class="about-points">
+        <div class="about-point"><div class="point-icon">🏥</div><div class="point-text"><strong>Sterile & Hygienic Environment</strong><span>Our clinic maintains the highest standards of cleanliness and infection control at all times.</span></div></div>
+        <div class="about-point"><div class="point-icon">👨‍👩‍👧</div><div class="point-text"><strong>Family-Friendly Practice</strong><span>We serve patients of all ages — from paediatric dentistry to senior care — under one roof.</span></div></div>
+        <div class="about-point"><div class="point-icon">💬</div><div class="point-text"><strong>Clear Communication, No Surprises</strong><span>Dr. Divya takes time to explain every step of your treatment before proceeding.</span></div></div>
+        <div class="about-point"><div class="point-icon">📍</div><div class="point-text"><strong>Conveniently Located</strong><span>JSS Employee Layout, Below Reliance Digital, 8th Block, JSS Layout, Mysuru — 570029.</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ APPOINTMENT ══ -->
+<section id="appointment">
+  <div class="appt-layout">
+
+    <!-- Left: Info + Hours -->
+    <div class="appt-info reveal">
+      <p class="section-tag">Book a Visit</p>
+      <h2 class="section-title">Schedule Your<br>Appointment</h2>
+      <p class="section-sub">Choose a convenient time, fill in your details, and send your booking directly via WhatsApp or Email. We'll confirm your slot quickly.</p>
+
+      <div class="clinic-hours">
+        <div class="hours-header">🕐 Clinic Hours</div>
+        <div class="hours-row" id="row-1"><span class="day">Monday</span><span class="time">9:30 AM – 8:00 PM</span></div>
+        <div class="hours-row" id="row-2"><span class="day">Tuesday</span><span class="time">9:30 AM – 8:00 PM</span></div>
+        <div class="hours-row" id="row-3"><span class="day">Wednesday</span><span class="time">9:30 AM – 8:00 PM</span></div>
+        <div class="hours-row" id="row-4"><span class="day">Thursday</span><span class="time">9:30 AM – 8:00 PM</span></div>
+        <div class="hours-row" id="row-5"><span class="day">Friday</span><span class="time">9:30 AM – 8:00 PM</span></div>
+        <div class="hours-row" id="row-6"><span class="day">Saturday</span><span class="time">9:30 AM – 8:00 PM</span></div>
+        <div class="hours-row" id="row-0"><span class="day">Sunday</span><span class="time">9:30 AM – 2:00 PM</span></div>
+      </div>
+
+      <div class="appt-contact-chips">
+        <a href="tel:07975238304" class="contact-chip phone">
+          <span class="chip-icon">📞</span>
+          <div class="chip-text">079752 38304<small>Call us directly to book</small></div>
+        </a>
+        <a href="https://wa.me/917975238304" target="_blank" class="contact-chip whatsapp">
+          <span class="chip-icon">💬</span>
+          <div class="chip-text">WhatsApp Us<small>Quick booking via chat</small></div>
+        </a>
+        <a href="mailto:divya.dentalcare@gmail.com" class="contact-chip email">
+          <span class="chip-icon">✉️</span>
+          <div class="chip-text">divya.dentalcare@gmail.com<small>Update with your actual clinic email</small></div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Right: Booking Form -->
+    <div class="appt-form-wrap reveal">
+
+      <div id="formContent">
+        <h3 class="form-title">Fill in Your Details</h3>
+        <p class="form-subtitle">Takes less than 2 minutes — we confirm every booking promptly.</p>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name <span class="req">*</span></label>
+            <input type="text" id="f_name" placeholder="e.g. Priya Sharma" />
+          </div>
+          <div class="form-group">
+            <label>Phone Number <span class="req">*</span></label>
+            <input type="tel" id="f_phone" placeholder="+91 98765 43210" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Preferred Date <span class="req">*</span></label>
+            <input type="date" id="f_date" />
+          </div>
+          <div class="form-group">
+            <label>Service Needed <span class="req">*</span></label>
+            <select id="f_service">
+              <option value="">— Select a service —</option>
+              <optgroup label="General Dentistry">
+                <option>Teeth Cleaning</option>
+                <option>Check-up / Consultation</option>
+                <option>Fillings &amp; Sealants</option>
+                <option>X-Ray</option>
+                <option>Extraction</option>
+                <option>Root Canal</option>
+              </optgroup>
+              <optgroup label="Cosmetic Dentistry">
+                <option>Teeth Whitening</option>
+                <option>Veneers &amp; Crowns</option>
+                <option>Dental Bonding</option>
+                <option>Teeth Reshaping</option>
+                <option>Dental Implants</option>
+                <option>Dentures &amp; Bridges</option>
+              </optgroup>
+              <optgroup label="Oral Surgery &amp; More">
+                <option>Wisdom Tooth Removal</option>
+                <option>Oral Surgery</option>
+                <option>Paediatric Dentistry</option>
+                <option>Mouth Guards</option>
+              </optgroup>
+            </select>
+          </div>
+        </div>
+
+        <!-- Time slots -->
+        <div class="form-group">
+          <div class="slot-label">Preferred Time Slot <span class="req">*</span></div>
+          <div class="slots-grid" id="slotGrid">
+            <button class="slot-btn" type="button" data-time="9:30 AM">9:30 AM</button>
+            <button class="slot-btn" type="button" data-time="10:30 AM">10:30 AM</button>
+            <button class="slot-btn" type="button" data-time="11:30 AM">11:30 AM</button>
+            <button class="slot-btn" type="button" data-time="12:30 PM">12:30 PM</button>
+            <button class="slot-btn" type="button" data-time="2:00 PM">2:00 PM</button>
+            <button class="slot-btn" type="button" data-time="3:00 PM">3:00 PM</button>
+            <button class="slot-btn" type="button" data-time="4:00 PM">4:00 PM</button>
+            <button class="slot-btn" type="button" data-time="5:00 PM">5:00 PM</button>
+            <button class="slot-btn" type="button" data-time="6:00 PM">6:00 PM</button>
+            <button class="slot-btn" type="button" data-time="7:00 PM">7:00 PM</button>
+            <button class="slot-btn unavailable" type="button" disabled>7:30 PM</button>
+            <button class="slot-btn unavailable" type="button" disabled>8:00 PM</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Additional Notes</label>
+          <textarea id="f_notes" placeholder="Any specific concern, medical history, or special request..."></textarea>
+        </div>
+
+        <div class="send-options">
+          <button class="send-btn whatsapp" type="button" onclick="sendWhatsApp()">💬 Send via WhatsApp</button>
+          <button class="send-btn email-btn" type="button" onclick="sendEmail()">✉️ Send via Email</button>
+        </div>
+
+        <p class="form-note">
+          📍 JSS Layout, Mysuru &nbsp;·&nbsp; 📞 079752 38304<br>
+          By submitting, you agree the clinic may contact you to confirm your appointment.
+        </p>
+      </div>
+
+      <!-- Success state -->
+      <div class="success-msg" id="successMsg">
+        <div class="s-icon">🎉</div>
+        <h3>Booking Request Sent!</h3>
+        <p>Your appointment request has been forwarded to Dr. Divya's Dental Care.<br>They will confirm your slot at <strong>079752 38304</strong> within a few hours.</p>
+        <button class="reset-btn" onclick="resetForm()">Book Another Appointment</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo" style="margin-bottom:0">
+        <div class="logo-icon"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C8.5 2 7 4 7 6c0 1.5.5 2.5 1 3.5C9 11 9 13 8 15s-1 4 1 5 3-1 3-3 1 3 3 3 3-3 1-5-1-4-1-6c.5-1 1-2 1-3.5C16 4 14.5 2 12 2z" fill="white"/></svg></div>
+        <div class="logo-text"><strong>Dr. Divya's Dental Care</strong><span>Mysuru, Karnataka</span></div>
+      </div>
+      <p class="footer-desc">Providing compassionate, expert dental care to families across Mysuru for over 15 years. Your smile is our priority.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a href="tel:07975238304">📞 079752 38304</a>
+      <a href="https://wa.me/917975238304" target="_blank">💬 WhatsApp Us</a>
+      <a href="mailto:divya.dentalcare@gmail.com">✉️ divya.dentalcare@gmail.com</a>
+      <p style="margin-top:10px;font-size:.83rem;line-height:1.6;color:rgba(255,255,255,.5)">JSS Employee Layout, Below Reliance Digital, 8th Block, JSS Layout, Mysuru — 570029</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="#services">Services</a>
+      <a href="#reviews">Patient Reviews</a>
+      <a href="#about">About Dr. Divya</a>
+      <a href="#appointment">Book Appointment</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 Dr. Divya's Dental Care. All rights reserved.</p>
+    <button class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+  </div>
+</footer>
+
+<script>
+  // Sticky nav
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 20));
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const siblings = [...e.target.parentElement.querySelectorAll('.reveal')];
+        setTimeout(() => e.target.classList.add('visible'), siblings.indexOf(e.target) * 110);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Highlight today's hours row
+  const todayIndex = new Date().getDay(); // 0=Sun,1=Mon...
+  const todayRow = document.getElementById('row-' + todayIndex);
+  if (todayRow) {
+    todayRow.classList.add('today');
+    todayRow.querySelector('.day').textContent += ' (Today)';
+  }
+
+  // Set minimum date to today
+  const dateInput = document.getElementById('f_date');
+  dateInput.min = new Date().toISOString().split('T')[0];
+
+  // Sunday: hide afternoon/evening slots (clinic closes at 2 PM)
+  dateInput.addEventListener('change', function() {
+    const picked = new Date(this.value + 'T00:00:00');
+    const isSunday = picked.getDay() === 0;
+    document.querySelectorAll('#slotGrid .slot-btn').forEach(btn => {
+      const t = btn.dataset.time;
+      if (!t) return;
+      const isAfternoon = ['2:00 PM','3:00 PM','4:00 PM','5:00 PM','6:00 PM','7:00 PM','7:30 PM','8:00 PM'].includes(t);
+      if (isSunday && isAfternoon) {
+        btn.classList.add('unavailable');
+        btn.disabled = true;
+        btn.classList.remove('selected');
+        if (selectedSlot === t) selectedSlot = '';
+      } else if (!isSunday && !['7:30 PM','8:00 PM'].includes(t)) {
+        btn.classList.remove('unavailable');
+        btn.disabled = false;
+      }
+    });
+  });
+
+  // Time slot selection
+  let selectedSlot = '';
+  document.querySelectorAll('#slotGrid .slot-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (btn.disabled) return;
+      document.querySelectorAll('#slotGrid .slot-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      selectedSlot = btn.dataset.time;
+    });
+  });
+
+  // Validation
+  function validate() {
+    if (!document.getElementById('f_name').value.trim())    { alert('Please enter your full name.'); return false; }
+    if (!document.getElementById('f_phone').value.trim())   { alert('Please enter your phone number.'); return false; }
+    if (!document.getElementById('f_date').value)           { alert('Please select a preferred date.'); return false; }
+    if (!document.getElementById('f_service').value)        { alert('Please select a service.'); return false; }
+    if (!selectedSlot)                                       { alert('Please select a preferred time slot.'); return false; }
+    return true;
+  }
+
+  function buildMessage() {
+    const name    = document.getElementById('f_name').value.trim();
+    const phone   = document.getElementById('f_phone').value.trim();
+    const dateRaw = document.getElementById('f_date').value;
+    const service = document.getElementById('f_service').value;
+    const notes   = document.getElementById('f_notes').value.trim();
+    const dateFormatted = new Date(dateRaw + 'T00:00:00').toLocaleDateString('en-IN', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+
+    const body =
+      `Hello Dr. Divya's Dental Care,\n\n` +
+      `I would like to book an appointment.\n\n` +
+      `👤 Name: ${name}\n` +
+      `📞 Phone: ${phone}\n` +
+      `📅 Date: ${dateFormatted}\n` +
+      `⏰ Time Slot: ${selectedSlot}\n` +
+      `🦷 Service: ${service}` +
+      (notes ? `\n📝 Notes: ${notes}` : '') +
+      `\n\nKindly confirm my appointment. Thank you!`;
+
+    return {
+      body,
+      subject: `Appointment Request – ${name} – ${dateFormatted} at ${selectedSlot}`
+    };
+  }
+
+  function showSuccess() {
+    document.getElementById('formContent').style.display = 'none';
+    document.getElementById('successMsg').style.display = 'block';
+  }
+
+  function resetForm() {
+    document.getElementById('f_name').value = '';
+    document.getElementById('f_phone').value = '';
+    document.getElementById('f_date').value = '';
+    document.getElementById('f_service').value = '';
+    document.getElementById('f_notes').value = '';
+    document.querySelectorAll('#slotGrid .slot-btn').forEach(b => b.classList.remove('selected'));
+    selectedSlot = '';
+    document.getElementById('formContent').style.display = 'block';
+    document.getElementById('successMsg').style.display = 'none';
+  }
+
+  // WhatsApp — opens wa.me with pre-filled message to clinic number
+  function sendWhatsApp() {
+    if (!validate()) return;
+    const { body } = buildMessage();
+    // India country code + clinic number (no spaces/dashes)
+    window.open('https://wa.me/917975238304?text=' + encodeURIComponent(body), '_blank');
+    showSuccess();
+  }
+
+  // Email — opens mail client pre-addressed to clinic email
+  function sendEmail() {
+    if (!validate()) return;
+    const { body, subject } = buildMessage();
+    // ⚠️ Replace the email below with the clinic's actual email address
+    const clinicEmail = 'divya.dentalcare@gmail.com';
+    window.open(
+      'mailto:' + clinicEmail +
+      '?subject=' + encodeURIComponent(subject) +
+      '&body=' + encodeURIComponent(body),
+      '_blank'
+    );
+    showSuccess();
+  }
+</script>
+</body>
+</html>
